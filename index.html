@@ -1,49 +1,463 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Wise &amp; Savvy — A Studio of Worlds</title>
-<meta name="description" content="Wise &amp; Savvy is Joshua Blake's studio. Five worlds — EverAfterAI, Root Races, WiseGold, Power Studio, and Texas Lottery Oracle — each with their own surface, all carrying one voice."/>
-<meta property="og:title" content="Wise &amp; Savvy — A Studio of Worlds"/>
-<meta property="og:description" content="A dark creative technology studio exploring AI, noir fiction, symbolic systems, social currency, and digital worlds."/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://wiseandsavvy.com"/>
-<link rel="stylesheet" href="colors_and_type.css"/>
-<link rel="stylesheet" href="styles.css"/>
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Applied Theosophy: 257 short films by Joshua Blake on alchemy, Kabbalah, magic, Theosophy and the mysteries, each with its caption and poll.">
+<title>Applied Theosophy Reels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap">
+<style>
+  :root {
+    --ground: #f3eee4; --ground-2: #ebe4d6; --panel: #fbf8f2; --ink: #211c17; --ink-2: #5d544a; --ink-3: #8a8073;
+    --rule: rgba(33, 28, 23, 0.14); --rule-2: rgba(33, 28, 23, 0.26); --gold: #9a7a2e; --gold-2: #b8952f; --rubric: #a8322c;
+    --shadow: 0 1px 2px rgba(40, 30, 20, 0.08), 0 8px 24px -12px rgba(40, 30, 20, 0.28);
+    --shadow-lift: 0 2px 4px rgba(40, 30, 20, 0.10), 0 18px 40px -18px rgba(40, 30, 20, 0.45);
+    --veil: rgba(26, 21, 16, 0.62); --bar: rgba(243, 238, 228, 0.88);
+    --display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --ui: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+    --h-alchemy: #a0471c; --h-kabbalah: #6b4aa0; --h-magic: #8c2430; --h-divination: #2f6f86; --h-mysteries: #8a6a1c;
+    --h-christianity: #4b5a9c; --h-theosophy: #2e7a5e; --h-steiner: #7a5a3a; --h-eastern: #9a3c63; --h-folk: #56701f;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #12100e; --ground-2: #1a1714; --panel: #1d1a16; --ink: #efe7da; --ink-2: #bfb3a2; --ink-3: #8f8473;
+      --rule: rgba(239, 231, 218, 0.12); --rule-2: rgba(239, 231, 218, 0.24); --gold: #d4b062; --gold-2: #e6c77c; --rubric: #e0645a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px -14px rgba(0, 0, 0, 0.8);
+      --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.6), 0 22px 44px -18px rgba(0, 0, 0, 0.9);
+      --veil: rgba(0, 0, 0, 0.72); --bar: rgba(18, 16, 14, 0.86); color-scheme: dark;
+      --h-alchemy: #e08a5a; --h-kabbalah: #b49ae6; --h-magic: #e0727e; --h-divination: #7cc3dc; --h-mysteries: #d9b45e;
+      --h-christianity: #9fb0ec; --h-theosophy: #79c9a8; --h-steiner: #cfa57c; --h-eastern: #e48db2; --h-folk: #a9c766;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #12100e; --ground-2: #1a1714; --panel: #1d1a16; --ink: #efe7da; --ink-2: #bfb3a2; --ink-3: #8f8473;
+    --rule: rgba(239, 231, 218, 0.12); --rule-2: rgba(239, 231, 218, 0.24); --gold: #d4b062; --gold-2: #e6c77c; --rubric: #e0645a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px -14px rgba(0, 0, 0, 0.8);
+    --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.6), 0 22px 44px -18px rgba(0, 0, 0, 0.9);
+    --veil: rgba(0, 0, 0, 0.72); --bar: rgba(18, 16, 14, 0.86); color-scheme: dark;
+    --h-alchemy: #e08a5a; --h-kabbalah: #b49ae6; --h-magic: #e0727e; --h-divination: #7cc3dc; --h-mysteries: #d9b45e;
+    --h-christianity: #9fb0ec; --h-theosophy: #79c9a8; --h-steiner: #cfa57c; --h-eastern: #e48db2; --h-folk: #a9c766;
+  }
+  .rubric[data-cat="alchemy"], .chip[data-cat="alchemy"] { --hue: var(--h-alchemy); }
+  .rubric[data-cat="kabbalah"], .chip[data-cat="kabbalah"] { --hue: var(--h-kabbalah); }
+  .rubric[data-cat="magic"], .chip[data-cat="magic"] { --hue: var(--h-magic); }
+  .rubric[data-cat="divination"], .chip[data-cat="divination"] { --hue: var(--h-divination); }
+  .rubric[data-cat="mysteries"], .chip[data-cat="mysteries"] { --hue: var(--h-mysteries); }
+  .rubric[data-cat="christianity"], .chip[data-cat="christianity"] { --hue: var(--h-christianity); }
+  .rubric[data-cat="theosophy"], .chip[data-cat="theosophy"] { --hue: var(--h-theosophy); }
+  .rubric[data-cat="steiner"], .chip[data-cat="steiner"] { --hue: var(--h-steiner); }
+  .rubric[data-cat="eastern"], .chip[data-cat="eastern"] { --hue: var(--h-eastern); }
+  .rubric[data-cat="folk"], .chip[data-cat="folk"] { --hue: var(--h-folk); }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+         background-image: radial-gradient(1200px 600px at 50% -200px, var(--ground-2), transparent 70%); background-repeat: no-repeat; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* top line */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand .wheel { width: 30px; height: 30px; color: var(--rubric); flex: none; }
+  .brand span { font-family: var(--ui); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); }
+  .theme { border: 1px solid var(--rule-2); background: transparent; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+           font-family: var(--ui); font-size: 0.78rem; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
+  .theme:hover { color: var(--ink); border-color: var(--ink-3); }
+  .theme svg { width: 15px; height: 15px; }
+
+  /* hero */
+  .hero { padding-block: clamp(36px, 7vw, 84px) clamp(28px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 56px; align-items: end; }
+  .hero-text { display: grid; gap: 18px; justify-items: start; }
+  .latest { all: unset; cursor: pointer; display: grid; gap: 10px; width: clamp(170px, 18vw, 230px); }
+  .latest .cover { box-shadow: var(--shadow-lift); transform: rotate(1.2deg); }
+  .latest:hover .cover { transform: rotate(0deg) translateY(-4px); }
+  .latest:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 8px; }
+  .latest .k { font-family: var(--ui); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rubric); }
+  .latest b { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.15; }
+  @media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } .latest { display: none; } }
+  .eyebrow { margin: 0; font-family: var(--ui); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(2.7rem, 8vw, 5.6rem); line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+  .lede { margin: 0; max-width: 60ch; font-size: clamp(1.02rem, 1.6vw, 1.18rem); color: var(--ink-2); }
+  .stats { list-style: none; margin: 10px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 14px 40px; width: 100%; }
+  .stats li { display: grid; gap: 2px; }
+  .stats b { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1; font-variant-numeric: lining-nums; }
+  .stats span { font-family: var(--ui); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+  /* control bar */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bar); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+         border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .bar .wrap { display: grid; gap: 12px; padding-block: 12px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .search { position: relative; flex: 1 1 260px; min-width: 0; }
+  .search svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  .search input { width: 100%; font-family: var(--ui); font-size: 0.92rem; color: var(--ink); background: var(--panel); border: 1px solid var(--rule-2);
+                  border-radius: 999px; padding: 9px 14px 9px 36px; }
+  .search input::placeholder { color: var(--ink-3); }
+  .seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button { border: 0; background: transparent; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-family: var(--ui); font-size: 0.8rem; color: var(--ink-2); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .seg-label { font-family: var(--ui); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  select.sort { font-family: var(--ui); font-size: 0.82rem; color: var(--ink); background: var(--panel); border: 1px solid var(--rule-2); border-radius: 999px; padding: 7px 12px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+           mask-image: linear-gradient(90deg, #000 92%, transparent); padding-right: 40px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule-2); background: transparent; border-radius: 999px;
+          padding: 6px 12px; cursor: pointer; font-family: var(--ui); font-size: 0.82rem; color: var(--ink-2); white-space: nowrap; --hue: var(--gold); }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hue); }
+  .chip .n { font-variant-numeric: tabular-nums; color: var(--ink-3); font-size: 0.74rem; }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  .chip[aria-pressed="true"] .n { color: inherit; opacity: 0.7; }
+  .status { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 26px 6px; }
+  .status h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  .status p { margin: 0; color: var(--ink-2); max-width: 70ch; font-size: 0.98rem; }
+  .count { font-family: var(--ui); font-size: 0.82rem; color: var(--ink-3); }
+
+  /* gallery */
+  .grid { list-style: none; margin: 0; padding: 18px 0 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 188px), 1fr)); gap: 30px 20px; }
+  .card { all: unset; display: grid; gap: 10px; cursor: pointer; width: 100%; }
+  .card:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; border-radius: 8px; }
+  .cover { position: relative; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: var(--ground-2); box-shadow: var(--shadow);
+           transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s; }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); pointer-events: none; }
+  .card:hover .cover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .no, .len { position: absolute; font-family: var(--ui); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #fff;
+              background: rgba(10, 8, 6, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 999px; padding: 3px 8px; }
+  .no { left: 8px; top: 8px; } .len { right: 8px; bottom: 8px; font-variant-numeric: tabular-nums; }
+  .play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(10, 8, 6, 0.5);
+          display: grid; place-items: center; opacity: 0; transition: opacity 0.25s; color: #fff; }
+  .play svg { width: 20px; height: 20px; margin-left: 3px; }
+  .card:hover .play, .card:focus-visible .play { opacity: 1; }
+  .vers { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; }
+  .vers i { font-style: normal; font-family: var(--ui); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff;
+            background: rgba(10, 8, 6, 0.55); border-radius: 4px; padding: 2px 5px; }
+  .vers i.on { background: rgba(184, 149, 47, 0.92); color: #1b150c; }
+  .rubric { font-family: var(--ui); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hue, var(--gold));
+            display: inline-flex; align-items: center; gap: 7px; }
+  .rubric::before { content: ""; width: 14px; height: 1px; background: currentColor; }
+  .card h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.22rem; line-height: 1.15; text-wrap: balance; }
+  .empty { padding: 60px 0 100px; text-align: center; color: var(--ink-2); }
+  .empty b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--ink); margin-bottom: 6px; }
+  .empty button { margin-top: 14px; border: 1px solid var(--rule-2); background: transparent; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-family: var(--ui); font-size: 0.85rem; }
+
+  footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; color: var(--ink-3); font-size: 0.9rem; }
+  footer .wrap { display: grid; gap: 8px; }
+  footer p { margin: 0; max-width: 72ch; }
+
+  /* reader */
+  dialog.reader { padding: 0; border: 0; width: min(1120px, calc(100vw - 32px)); height: min(920px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); border-radius: 14px; background: var(--panel);
+                  color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6); overflow: hidden; }
+  dialog.reader::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  dialog.reader[open] { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); animation: rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: none; } }
+  .stage { position: relative; background: #0b0907; padding: 18px; min-height: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .stage video { display: block; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; border-radius: 8px; }
+  .read { overflow-y: auto; height: 100%; min-height: 0; padding: 26px clamp(20px, 3vw, 36px) 32px; display: grid; gap: 22px; align-content: start; }
+  #r-body { display: grid; gap: 26px; }
+  .rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav { display: flex; gap: 6px; }
+  .ibtn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--rule-2); background: transparent; cursor: pointer; color: var(--ink-2); }
+  .ibtn:hover { color: var(--ink); border-color: var(--ink-3); }
+  .ibtn:disabled { opacity: 0.35; cursor: default; }
+  .ibtn svg { width: 16px; height: 16px; }
+  .read h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.05; text-wrap: balance; }
+  .meta { margin: -8px 0 0; font-family: var(--ui); font-size: 0.8rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .meta span { overflow-wrap: anywhere; }
+  .lbl { margin: 0 0 6px; font-family: var(--ui); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .opening { margin: 0; font-style: italic; color: var(--ink-2); }
+  .cuts { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 0.95rem; }
+  .boxhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .boxhead .lbl { margin: 0; }
+  .boxhead .chars { font-family: var(--ui); font-size: 0.74rem; color: var(--ink-3); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .copy { border: 1px solid var(--rule-2); background: transparent; border-radius: 999px; padding: 5px 12px; cursor: pointer; font-family: var(--ui); font-size: 0.78rem; color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+  .copy:hover { border-color: var(--ink-3); }
+  .copy.done { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .caption { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--body); font-size: 0.97rem; line-height: 1.62; background: var(--ground);
+             border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+  .poll { border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; background: var(--ground); }
+  .poll .q { margin: 0 0 10px; font-weight: 500; }
+  .poll ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .poll li { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); font-size: 0.95rem; }
+  .poll li b { font-family: var(--ui); font-size: 0.72rem; color: var(--rubric); }
+  .none { margin: 0; color: var(--ink-3); font-style: italic; }
+  .vseg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 999px; padding: 3px; }
+  .vseg button { border: 0; background: transparent; border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: var(--ui); font-size: 0.82rem; color: var(--ink-2); }
+  .vseg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+
+  @media (max-width: 820px) {
+    dialog.reader { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+    dialog.reader[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; overflow-y: auto; overflow-x: hidden; }
+    .stage { display: block; padding: 10px; height: calc(min(58dvh, (100vw - 20px) * 16 / 9) + 20px); }
+    .stage video { height: 100%; width: auto; max-height: none; margin: 0 auto; }
+    .read { height: auto; max-height: none; overflow: visible; padding-top: 18px; }
+    .grid { gap: 24px 14px; }
+    .card h3 { font-size: 1.08rem; }
+    .stats b { font-size: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .still { display: block; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 8px; background: #000; }
+  .stage-note { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 48px);
+                font-family: var(--ui); font-size: 0.8rem; line-height: 1.4; text-align: center; color: #f3eee4; background: rgba(10, 8, 6, 0.74);
+                -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 10px; padding: 9px 14px; }
+  @media (max-width: 820px) { .still { height: 100%; margin: 0 auto; } .stage-note { bottom: 22px; } }
+  .loading { padding: 40px 0 80px; color: var(--ink-3); font-family: var(--ui); font-size: 0.9rem; }
+</style>
 </head>
 <body>
-<div id="root"></div>
-<script type="text/babel" src="components.jsx"></script>
-<script type="text/babel">
-  function App() {
-    const [active, setActive] = useState("studio");
-    const scrollTo = (id) => {
-      setActive(id);
-      const el = document.getElementById(id);
-      if (el) window.scrollTo({ top: el.offsetTop - 60, behavior: "smooth" });
-    };
-    return (
-      <>
-        <AmbientBackground/>
-        <div className="ws-app">
-          <SiteHeader active={active} onNav={scrollTo}/>
-          <Hero onEnter={() => scrollTo("worlds")}/>
-          <VectorDivider/>
-          <WorldsLedger onOpen={(id) => scrollTo("artifacts")}/>
-          <VectorDivider flip/>
-          <Artifacts/>
-          <VectorDivider/>
-          <Inquiries/>
-          <SiteFooter/>
-        </div>
-      </>
-    );
+<header class="wrap top">
+  <a class="brand" href="#" aria-label="Applied Theosophy, back to all reels"><svg class="wheel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle cx="32" cy="32" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="32" y1="9" x2="32" y2="55"/>
+<line x1="9" y1="32" x2="55" y2="32"/><line x1="15.7" y1="15.7" x2="48.3" y2="48.3"/><line x1="48.3" y1="15.7" x2="15.7" y2="48.3"/></g></svg><span>Applied Theosophy</span></a>
+  <button type="button" class="theme" id="theme" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-name">Night</span>
+  </button>
+</header>
+<section class="wrap hero" aria-labelledby="h1">
+  <div class="hero-text">
+  <p class="eyebrow">The reels of Joshua Blake</p>
+  <h1 id="h1">The Reels <em>Archive</em></h1>
+  <p class="lede">Every reel, newest first, each with its caption and poll ready to copy into Instagram or TikTok. Open a cover to watch it and switch between its versions.</p>
+  <ul class="stats">
+    <li><b>257</b><span>Reels</span></li>
+    <li><b>5 h 52 min</b><span>Running time</span></li>
+    <li><b>10</b><span>Subjects</span></li>
+    <li><b>164</b><span>Trial versions</span></li>
+    <li><b>130</b><span>Ink versions</span></li>
+  </ul>
+  </div>
+  <button type="button" class="latest" id="latest" data-id="how-kabbalah-explains-the-vast-face" aria-label="Watch the latest reel: How Kabbalah Explains the Vast Face">
+    <span class="cover"><img src="posters/How_Kabbalah_Explains_the_Vast_Face.jpg" alt=""><span class="play" style="opacity:1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></span>
+    <span class="k">Latest reel</span><b>How Kabbalah Explains the Vast Face</b>
+  </button>
+</section>
+<div class="bar" role="search">
+  <div class="wrap">
+    <div class="row">
+      <label class="search"><span class="sr">Search titles, captions and openings</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search titles, captions, openings" autocomplete="off"></label>
+      <span class="seg-label" id="show-l">Covers</span>
+      <div class="seg" id="show" role="group" aria-labelledby="show-l">
+        <button type="button" data-v="Standard" aria-pressed="true">Standard</button><button type="button" data-v="Trial" aria-pressed="false">Trial</button><button type="button" data-v="Ink" aria-pressed="false">Ink</button>
+      </div>
+      <label><span class="sr">Order</span><select class="sort" id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A to Z</option></select></label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Subject"><button type="button" class="chip" data-cat="" aria-pressed="true">All<span class="n">257</span></button><button type="button" class="chip" data-cat="alchemy" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Alchemy<span class="n">13</span></button><button type="button" class="chip" data-cat="kabbalah" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Kabbalah<span class="n">12</span></button><button type="button" class="chip" data-cat="magic" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Ceremonial Magic<span class="n">36</span></button><button type="button" class="chip" data-cat="divination" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Divination<span class="n">14</span></button><button type="button" class="chip" data-cat="mysteries" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Mysteries and Philosophy<span class="n">40</span></button><button type="button" class="chip" data-cat="christianity" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Esoteric Christianity<span class="n">28</span></button><button type="button" class="chip" data-cat="theosophy" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Theosophy and Occult Revival<span class="n">51</span></button><button type="button" class="chip" data-cat="steiner" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Rudolf Steiner<span class="n">24</span></button><button type="button" class="chip" data-cat="eastern" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Eastern Traditions<span class="n">19</span></button><button type="button" class="chip" data-cat="folk" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Folk and Indigenous<span class="n">20</span></button></div>
+  </div>
+</div>
+<main class="wrap">
+  <div class="status"><div><h2 id="sh">All reels</h2><p id="sd"></p></div><span class="count" id="count" aria-live="polite"></span></div>
+  <p class="loading" id="loading">Opening the archive&hellip;</p><noscript><style>#loading { display: none; }</style><p class="loading">This archive needs JavaScript to open its catalogue. Turn it on and reload the page.</p></noscript><ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" hidden><b>Nothing found</b>No reel matches this search in this subject.<br><button type="button" id="reset">Show every reel</button></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Standard is the main reel, Trial the version made for Instagram trial reels, Ink the ink-drawn edition. The caption and poll are the same for every version.</p>
+    <p>The films here are light 480p viewing copies. Applied Theosophy, films by Joshua Blake.</p>
+  </div>
+</footer>
+<dialog class="reader" id="reader" aria-labelledby="r-title">
+  <div class="stage"><video id="r-video" controls playsinline preload="metadata"></video><img class="still" id="r-still" alt="" hidden><p class="stage-note" id="r-note" hidden></p></div>
+  <div class="read">
+    <div class="rhead">
+      <span class="rubric" id="r-sub"></span>
+      <div class="nav">
+        <button type="button" class="ibtn" id="r-prev" aria-label="Previous reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="ibtn" id="r-next" aria-label="Next reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="ibtn" id="r-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <h2 id="r-title"></h2>
+    <p class="meta" id="r-meta"></p>
+    <div id="r-vers"></div>
+    <div id="r-body"></div>
+  </div>
+</dialog>
+<script src="data.js"></script>
+<script>
+(window.REELS_DATA ? Promise.resolve(window.REELS_DATA) : fetch("data.json").then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })).then(function (D) {
+  "use strict";
+  document.getElementById("loading").hidden = true;
+  var R = D.reels, C = D.cats;
+  var byId = {}; R.forEach(function (r, i) { r.i = i; byId[r.id] = r; });
+  var st = { cat: "", q: "", show: "Standard", sort: "new" };
+  var grid = document.getElementById("grid"), list = [];
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ver(r, name) { for (var k = 0; k < r.versions.length; k++) if (r.versions[k].name === name) return r.versions[k]; return null; }
+  function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  R.forEach(function (r) { r.hay = norm([r.title, r.opening, r.caption, r.q, (C[r.cat] || {}).label].join(" ")); });
+
+  /* theme */
+  var root = document.documentElement, tbtn = document.getElementById("theme"), tname = document.getElementById("theme-name");
+  function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function paintTheme() { var next = isDark() ? "Day" : "Night"; tname.textContent = next; tbtn.setAttribute("aria-label", "Switch to " + next.toLowerCase()); }
+  var saved = store.get("at-theme"); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+  paintTheme();
+  tbtn.addEventListener("click", function () { var t = isDark() ? "light" : "dark"; root.setAttribute("data-theme", t); store.set("at-theme", t); paintTheme(); });
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme); } catch (e) {}
+
+  /* cards */
+  var cards = R.map(function (r) {
+    var li = el("li"); li.dataset.id = r.id; li.dataset.cat = r.cat;
+    var b = el("button", "card"); b.type = "button"; b.setAttribute("aria-label", r.title + ", " + r.dur);
+    var cv = el("div", "cover"), img = el("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = "";
+    cv.appendChild(img);
+    cv.appendChild(el("span", "no", "No. " + r.no));
+    cv.appendChild(el("span", "len", r.dur));
+    var vs = el("span", "vers"); r.versions.forEach(function (v) { if (v.name !== "Standard") vs.appendChild(el("i", "", v.name)); }); cv.appendChild(vs);
+    var pl = el("span", "play"); pl.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>'; cv.appendChild(pl);
+    b.appendChild(cv);
+    var rb = el("span", "rubric", (C[r.cat] || {}).label || ""); rb.dataset.cat = r.cat; b.appendChild(rb);
+    b.appendChild(el("h3", "", r.title));
+    b.addEventListener("click", function () { openReel(r.id); });
+    li.appendChild(b); r.li = li; r.img = img; r.vs = vs;
+    return li;
+  });
+  function paintCovers() {
+    R.forEach(function (r) {
+      var v = ver(r, st.show) || r.versions[0];
+      if (r.img.getAttribute("src") !== v.poster) r.img.src = v.poster;
+      [].forEach.call(r.vs.children, function (i) { i.classList.toggle("on", i.textContent === v.name); });
+    });
   }
-  ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+
+  /* filter, search, sort */
+  var sh = document.getElementById("sh"), sd = document.getElementById("sd"), cnt = document.getElementById("count"), empty = document.getElementById("empty");
+  function apply() {
+    var words = norm(st.q).split(/\s+/).filter(Boolean);
+    list = R.filter(function (r) {
+      if (st.cat && r.cat !== st.cat) return false;
+      for (var k = 0; k < words.length; k++) if (r.hay.indexOf(words[k]) < 0) return false;
+      return true;
+    });
+    if (st.sort === "old") list.reverse();
+    if (st.sort === "az") list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    var frag = document.createDocumentFragment(); list.forEach(function (r) { frag.appendChild(r.li); });
+    grid.textContent = ""; grid.appendChild(frag);
+    sh.textContent = st.cat ? C[st.cat].label : "All reels";
+    sd.textContent = st.cat ? C[st.cat].definition : "Ten subjects, from alchemy to the folk traditions. Choose one above, or search.";
+    cnt.textContent = list.length + (list.length === 1 ? " reel" : " reels") + (st.q ? " matching \u201c" + st.q + "\u201d" : "");
+    empty.hidden = list.length > 0; grid.hidden = list.length === 0;
+    [].forEach.call(document.querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", String(c.dataset.cat === st.cat)); });
+  }
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip"); if (!c) return;
+    st.cat = c.dataset.cat; apply(); setHash(st.cat ? "subject-" + st.cat : "");
+  });
+  var qi = document.getElementById("q"), qt;
+  qi.addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { st.q = qi.value.trim(); apply(); }, 120); });
+  document.getElementById("sort").addEventListener("change", function (e) { st.sort = e.target.value; apply(); });
+  document.getElementById("show").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; st.show = b.dataset.v;
+    [].forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); paintCovers();
+  });
+  document.getElementById("reset").addEventListener("click", function () { st.q = ""; qi.value = ""; st.cat = ""; apply(); setHash(""); });
+
+  /* reader */
+  var dlg = document.getElementById("reader"), vid = document.getElementById("r-video"), cur = null;
+  function setHash(h) { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) { location.hash = h; } }
+  function copyText(t, btn, label) {
+    function ok() { btn.classList.add("done"); btn.textContent = "Copied"; setTimeout(function () { btn.classList.remove("done"); btn.textContent = label; }, 1600); }
+    function fallback() { var ta = el("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; dlg.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {} dlg.removeChild(ta); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
+  }
+  function block(label, node, copy) {
+    var s = el("section"); var h = el("div", "boxhead"); h.appendChild(el("p", "lbl", label));
+    if (copy) { var cn = el("span", "chars", copy.chars || ""); h.appendChild(cn); var b = el("button", "copy", copy.label); b.type = "button";
+      b.addEventListener("click", function () { copyText(copy.text, b, copy.label); }); h.appendChild(b); }
+    s.appendChild(h); s.appendChild(node); return s;
+  }
+  function setVersion(r, name, keep) {
+    var v = ver(r, name) || r.versions[0];
+    var t = keep ? vid.currentTime : 0, playing = keep && !vid.paused;
+    var still = document.getElementById("r-still"), note = document.getElementById("r-note");
+    if (!v.src) {
+      vid.pause(); vid.removeAttribute("src"); vid.load(); vid.hidden = true;
+      still.src = v.poster; still.alt = r.title + ", " + v.name.toLowerCase() + " cover"; still.hidden = false;
+      note.textContent = "The " + v.name.toLowerCase() + " cut is not in this archive yet. Its cover is shown here."; note.hidden = false;
+    } else {
+      still.hidden = true; note.hidden = true; vid.hidden = false;
+      vid.poster = v.poster; vid.src = v.src; vid.setAttribute("aria-label", r.title + (v.name === "Standard" ? "" : " (" + v.name.toLowerCase() + " version)"));
+    }
+    if (keep && v.src) { vid.addEventListener("loadedmetadata", function f() { vid.removeEventListener("loadedmetadata", f); try { vid.currentTime = Math.min(t, vid.duration || t); } catch (e) {} if (playing) vid.play().catch(function () {}); }); }
+    [].forEach.call(document.querySelectorAll("#r-vers button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v.name)); });
+    var m = document.getElementById("r-meta"); m.textContent = "";
+    m.appendChild(el("span", "", "No. " + r.no)); m.appendChild(el("span", "", v.dur || r.dur)); m.appendChild(el("span", "", v.file));
+  }
+  function openReel(id) {
+    var r = byId[id]; if (!r) return; cur = r;
+    var sub = document.getElementById("r-sub"); sub.textContent = (C[r.cat] || {}).label || ""; sub.dataset.cat = r.cat;
+    document.getElementById("r-title").textContent = r.title;
+    var vw = document.getElementById("r-vers"); vw.textContent = "";
+    if (r.versions.length > 1) {
+      var sg = el("div", "vseg"); sg.setAttribute("role", "group"); sg.setAttribute("aria-label", "Version");
+      r.versions.forEach(function (v) { var b = el("button", "", v.name); b.type = "button"; b.dataset.v = v.name;
+        b.addEventListener("click", function () { setVersion(r, v.name, true); }); sg.appendChild(b); });
+      vw.appendChild(sg);
+    }
+    var body = document.getElementById("r-body"); body.textContent = "";
+    if (r.opening) { var op = el("p", "opening", r.opening); body.appendChild(block("The opening", op)); }
+    if (r.cuts && r.cuts.length) { var ul = el("ul", "cuts"); r.cuts.forEach(function (c) { ul.appendChild(el("li", "", c)); }); body.appendChild(block("Narration edits", ul)); }
+    if (r.caption) {
+      body.appendChild(block("Caption", el("pre", "caption", r.caption), { label: "Copy caption", text: r.caption, chars: r.caption.length + " / 900" }));
+    } else body.appendChild(block("Caption", el("p", "none", "No caption was written for this early reel.")));
+    if (r.q) {
+      var pb = el("div", "poll"); pb.appendChild(el("p", "q", r.q)); var ol = el("ol");
+      r.opts.forEach(function (o, k) { var li = el("li"); li.appendChild(el("b", "", "ABCD".charAt(k))); li.appendChild(document.createTextNode(o)); ol.appendChild(li); });
+      pb.appendChild(ol); body.appendChild(block("Poll", pb, { label: "Copy poll", text: r.poll }));
+    }
+    if (r.cover) body.appendChild(block("Cover", el("p", "", r.cover.replace("The poster shown here, saved", "Saved").replace("The poster shown here is the reel's cover.", "The poster shown with the player is the reel's cover."))));
+    setVersion(r, ver(r, st.show) ? st.show : "Standard", false);
+    navState();
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+    dlg.querySelector(".read").scrollTop = 0;
+    setHash(r.id);
+  }
+  function navState() {
+    var k = list.indexOf(cur);
+    document.getElementById("r-prev").disabled = k <= 0;
+    document.getElementById("r-next").disabled = k < 0 || k >= list.length - 1;
+  }
+  function step(d) { var k = list.indexOf(cur); if (k < 0) return; var n = list[k + d]; if (n) openReel(n.id); }
+  function closeReel() { vid.pause(); vid.removeAttribute("src"); vid.load(); if (dlg.open) dlg.close(); }
+  dlg.addEventListener("close", function () { vid.pause(); setHash(st.cat ? "subject-" + st.cat : ""); if (cur && cur.li) { var b = cur.li.querySelector(".card"); if (b) b.focus({ preventScroll: false }); } });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeReel(); });
+  document.getElementById("r-close").addEventListener("click", closeReel);
+  document.getElementById("r-prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("r-next").addEventListener("click", function () { step(1); });
+  document.addEventListener("keydown", function (e) {
+    if (!dlg.open || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return;
+    if (e.key === "ArrowRight") { step(1); e.preventDefault(); } else if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+  });
+
+  /* address: #<reel id> opens it, #subject-<id> filters (bookmarks from the earlier site keep working) */
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h.indexOf("subject-") === 0 && C[h.slice(8)]) { st.cat = h.slice(8); apply(); if (dlg.open) closeReel(); }
+    else if (byId[h]) { if (!list.length) apply(); openReel(h); }
+    else if (!h) { if (dlg.open) closeReel(); }
+  }
+  window.addEventListener("hashchange", route);
+  document.getElementById("latest").addEventListener("click", function () { openReel(this.dataset.id); });
+  paintCovers(); apply(); route();
+}).catch(function () { var l = document.getElementById("loading"); l.textContent = "The archive could not be loaded. Reload the page to try again."; });
 </script>
+
 </body>
 </html>
